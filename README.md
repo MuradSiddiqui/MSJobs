@@ -42,3 +42,26 @@ npm run dev
 ```
 
 Set up your Supabase project and add the environment variables (see `.env.example`), then open http://localhost:3000.
+
+## Ingestion
+
+Fresh postings come in through the scheduled `Ingest jobs` workflow
+(`.github/workflows/ingest.yml`): it runs every 2 hours and can also be
+started by hand from the Actions tab. It runs `npm run ingest` with the
+Supabase and Groq credentials from repository secrets.
+
+To run ingestion locally:
+
+```bash
+npm run ingest
+```
+
+It needs the variables in `.env.example`: the Supabase URL and keys,
+`GROQ_API_KEY`, and the `INGEST_*` per-source switches that enable or
+disable each job board adapter.
+
+When a run fails, the Actions run log shows one line per source
+(`fetched` / `created` / `updated` / `failed`, plus the error). The script
+exits non-zero when any source errors, so a failed run is visible in the
+workflow status. A `skipped (lock held)` line is not a failure: it means
+another ingest run was already holding the lock.
