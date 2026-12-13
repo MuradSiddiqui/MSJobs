@@ -32,16 +32,33 @@ Scores map to clear labels (excellent / strong / good / possible / weak) and rec
 
 ## Tech
 
-Next.js 15, TypeScript, Supabase (Postgres + Auth + Storage), Tailwind CSS, Groq (`openai/gpt-oss-120b` / `20b`) for CV parsing and AI tasks, Vercel. Job data from public job board APIs via a Railway worker.
+Next.js 16, React 19, TypeScript, Supabase (Postgres + Auth + Storage), Tailwind CSS, Groq (`openai/gpt-oss-120b` / `20b`) for CV parsing and AI tasks, Vercel. Job data from public job board APIs via a Railway worker.
 
 ## Getting started
+
+You need Node 24 (see `.nvmrc`; `package.json` engines allow
+`>=22.12.0 <25` or `>=26`).
 
 ```bash
 npm install
 npm run dev
 ```
 
-Set up your Supabase project and add the environment variables (see `.env.example`), then open http://localhost:3000.
+Set up your Supabase project and add the environment variables (see
+`.env.example`), then open http://localhost:3000. Beyond the Supabase URL
+and keys and `GROQ_API_KEY`, the example file covers the AI model
+selection (`AI_PROVIDER`, `AI_MODEL`, `AI_MODEL_STRONG`), `CRON_SECRET`
+for the scheduled endpoints, and `APP_URL`.
+
+## Development
+
+```bash
+npm run lint        # eslint
+npm run typecheck   # tsc --noEmit
+npm test            # vitest unit tests
+npm run test:watch  # vitest in watch mode
+npm run e2e         # playwright end-to-end tests
+```
 
 ## Ingestion
 
